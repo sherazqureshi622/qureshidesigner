@@ -29,3 +29,15 @@
 :root[data-theme=emerald] .btn-primary{box-shadow:inset 0 1.5px #ffffffbf,0 8px 18px -8px #34e39ab3}
 :root.dark[data-theme=royal]{--bg:#110a1f;--accent:#bb92ff;--accent-fg:#180a33;--violet:#ff6fb5;--mute:#b9abcf;--accent-grad:linear-gradient(180deg,#ecdcff 0%,#bd95ff 45%,#9461f5 100%);--accent-grad-flat:linear-gradient(135deg,#ecdcff,#9461f5);--orb1:#bb92ff38;--orb2:#ff6fb530}
 :root[data-theme=royal] .btn-primary{box-shadow:inset 0 1.5px #ffffffbf,0 8px 18px -8px #bb92ffb3}
+
+#tool{scroll-margin-top:64px}
+.qd-banner{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:28px;align-items:center;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 18%,transparent),transparent 65%)}
+.qd-banner .qd-text{gap:12px}
+.qd-banner .qd-title{font-size:clamp(1.4rem,3vw,2rem)}
+.qd-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qd-duo-fig{margin:0;text-align:center}
+.qd-duo-fig figcaption{display:flex;flex-direction:column;margin-top:8px}
+.qd-duo-fig figcaption span{font-size:.75rem;color:var(--mute)}
+.qd-person .qd-photo{max-height:340px;max-width:340px}
+@media (max-width:720px){.qd-banner{grid-template-columns:1fr;gap:16px;text-align:center}.qd-banner .qd-duo{order:-1}.qd-banner .qd-title{font-size:1.3rem}}
+@media (max-width:720px){.qd-person .qd-photo{max-width:190px}.qd-banner{align-content:center}.qd-person{align-content:center}}
