@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qureshidesigner.pages.dev/sitemap.xml
