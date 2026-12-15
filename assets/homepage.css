@@ -2,11 +2,12 @@
 html{scroll-behavior:smooth}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .qd-home-hdr{position:sticky;top:0;border-radius:0!important;border:0!important;border-bottom:1px solid var(--line)!important;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.qd-nav{display:none;gap:0;margin-left:28px}
-.qd-nav a{position:relative;padding:8px 14px;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);transition:color .2s}
+.qd-nav{display:none;gap:0;flex:1;justify-content:center;margin:0 12px}
+.qd-nav a{white-space:nowrap;position:relative;padding:8px 14px;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);transition:color .2s}
 .qd-nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .qd-nav a:hover{color:var(--fg)}.qd-nav a:hover::after{transform:scaleX(1)}
-@media(min-width:900px){.qd-nav{display:flex}}
+@media(min-width:1060px){.qd-nav{display:flex}.qd-home-hdr .ml-auto{margin-left:0}}
+@media(max-width:1150px){.qd-nav a{padding:8px 9px;font-size:.74rem}}
 .qd-kick{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
 /* hero */
 .qd-hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}

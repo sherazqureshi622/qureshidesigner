@@ -14441,7 +14441,7 @@ function ee({ onHome: e, children: t, nav: navOn }) {
             "aria-label": `Home`,
             children: (0, _.jsx)(v, {}),
           }),
-          navOn ? PH(`nav`, { className: `qd-nav`, "aria-label": `Sections` }, [[`#styles`, `Styles`], [`#features`, `Features`], [`#how`, `How it works`], [`#about`, `About`], [`#faq`, `FAQ`]].map(([h, x]) => PH(`a`, { key: h, href: h }, x))) : null,
+          navOn ? PH(`nav`, { className: `qd-nav`, "aria-label": `Sections` }, [[`#about`, `About`], [`#languages`, `Languages`], [`#styles`, `Styles`], [`#features`, `Features`], [`#how`, `How it works`], [`#faq`, `FAQ`]].map(([h, x]) => PH(`a`, { key: h, href: h }, x))) : null,
           (0, _.jsxs)(`div`, {
             className: `ml-auto flex items-center gap-2`,
             children: [
