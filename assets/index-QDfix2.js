@@ -14408,8 +14408,8 @@ function x({ children: e }) {
   });
 }
 var S = () => (0, l.useContext)(b);
-function ee({ onHome: e, children: t }) {
-  let { lang: n, setLang: r } = S(),
+function ee({ onHome: e, children: t, nav: navOn }) {
+  let { lang: n, setLang: r, t: tt } = S(),
     [i, a] = (0, l.useState)(() => {
       let e = document.documentElement;
       return (
@@ -14431,7 +14431,7 @@ function ee({ onHome: e, children: t }) {
       } catch {}
     }, [i]),
     (0, _.jsx)(`header`, {
-      className: `glass-bar sticky top-0 z-40 border-b border-line`,
+      className: `glass-bar sticky top-0 z-40 border-b border-line` + (navOn ? ` qd-home-hdr` : ``),
       children: (0, _.jsxs)(`div`, {
         className: `mx-auto flex max-w-[1600px] items-center gap-3 px-4 py-2.5`,
         children: [
@@ -14441,6 +14441,7 @@ function ee({ onHome: e, children: t }) {
             "aria-label": `Home`,
             children: (0, _.jsx)(v, {}),
           }),
+          navOn ? PH(`nav`, { className: `qd-nav`, "aria-label": `Sections` }, [[`#styles`, `Styles`], [`#features`, `Features`], [`#how`, `How it works`], [`#about`, `About`], [`#faq`, `FAQ`]].map(([h, x]) => PH(`a`, { key: h, href: h }, x))) : null,
           (0, _.jsxs)(`div`, {
             className: `ml-auto flex items-center gap-2`,
             children: [
@@ -18631,59 +18632,280 @@ function QdWait({ children: e }) {
     children: [e, (0, _.jsx)(QdGames, {})],
   });
 }
+var qdTpl = (id) => Ji.find((x) => x.id === id);
+var qdReduce = () => {
+  try {
+    return window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+  } catch {
+    return !1;
+  }
+};
+var QdTpls = [`sunburst`, `cream-build`, `brand-shoot`, `red-alert`, `mega-outline`, `yellow-bar`, `highlighter`, `scatter-stagger`, `neon-key`];
+var QdBg = [
+  [`#1d2a48`, `#4a2a3e`],
+  [`#10282a`, `#1d2a48`],
+  [`#3b1f3f`, `#14142b`],
+  [`#3a2a14`, `#1a1a2e`],
+  [`#102a3a`, `#2a1740`],
+];
+async function qdPrep(id) {
+  let a = H({ ...qi, lineHeight: 1.25 }, id),
+    o = {
+      ...a,
+      fontSize: Math.min(18, a.fontSize * 1.3),
+      position: 0.55,
+      maxWidth: Math.min(a.maxWidth, 90),
+    };
+  return (await m(o), o);
+}
+function qdPaint(cv, st, tpl, t, bgi) {
+  let c = cv.getContext(`2d`);
+  if (!c) return;
+  let w = cv.width,
+    h = cv.height,
+    g = c.createLinearGradient(0, 0, w, h);
+  (g.addColorStop(0, QdBg[bgi % QdBg.length][0]),
+    g.addColorStop(1, QdBg[bgi % QdBg.length][1]),
+    (c.fillStyle = g),
+    c.fillRect(0, 0, w, h));
+  let blob = (x, y, r, col) => {
+    let q = c.createRadialGradient(x, y, 0, x, y, r);
+    (q.addColorStop(0, col), q.addColorStop(1, `rgba(0,0,0,0)`), (c.fillStyle = q), c.fillRect(0, 0, w, h));
+  };
+  (blob(w * 0.25, h * 0.3, w * 0.7, `rgba(255,170,60,0.45)`), blob(w * 0.85, h * 0.7, w * 0.8, `rgba(70,190,255,0.3)`));
+  let words = ca[tpl.tab].ltr,
+    cap = { id: `qd-` + tpl.id, start: 0, end: words.length * 0.5, words: words.map((x, i) => ({ id: `w${i}`, text: x, start: i * 0.5, end: (i + 1) * 0.5 })) };
+  Dr(c, w, h, t, [cap], st);
+}
+function QdStyles() {
+  let ids = (0, l.useMemo)(() => QdTpls.filter((x) => qdTpl(x)), []),
+    n = ids.length,
+    [act, setAct] = (0, l.useState)(Math.floor(n / 2)),
+    [hov, setHov] = (0, l.useState)(!1),
+    [ready, setReady] = (0, l.useState)(!1),
+    [vis, setVis] = (0, l.useState)(!1),
+    sec = (0, l.useRef)(null),
+    cvs = (0, l.useRef)([]),
+    cfg = (0, l.useRef)({});
+  ((0, l.useEffect)(() => {
+    let dead = !1;
+    return (
+      (async () => {
+        for (let id of ids) cfg.current[id] = await qdPrep(id);
+        dead || setReady(!0);
+      })(),
+      () => {
+        dead = !0;
+      }
+    );
+  }, [ids]),
+    (0, l.useEffect)(() => {
+      let e = sec.current;
+      if (!e || typeof IntersectionObserver > `u`) return void setVis(!0);
+      let io = new IntersectionObserver((es) => setVis(es.some((x) => x.isIntersecting)), { rootMargin: `100px` });
+      return (io.observe(e), () => io.disconnect());
+    }, []),
+    (0, l.useEffect)(() => {
+      if (hov || !vis || qdReduce()) return;
+      let t = setInterval(() => setAct((a) => (a + 1) % n), 3400);
+      return () => clearInterval(t);
+    }, [hov, vis, n]),
+    (0, l.useEffect)(() => {
+      if (!ready || !vis) return;
+      let raf = 0,
+        last = 0,
+        loop = (ts) => {
+          if (ts - last > 66) {
+            last = ts;
+            ids.forEach((id, i) => {
+              let cv = cvs.current[i],
+                tpl = qdTpl(id),
+                st = cfg.current[id];
+              if (!cv || !st) return;
+              let d = Math.abs(((i - act + n + Math.floor(n / 2)) % n) - Math.floor(n / 2));
+              if (d > 3) return;
+              let words = ca[tpl.tab].ltr.length * 0.5 + 0.8,
+                t = i === act && !qdReduce() ? (ts / 1000) % words : ca[tpl.tab].active * 0.5 + 0.3;
+              qdPaint(cv, st, tpl, t, i);
+            });
+          }
+          raf = requestAnimationFrame(loop);
+        };
+      return ((raf = requestAnimationFrame(loop)), () => cancelAnimationFrame(raf));
+    }, [ready, vis, act, ids, n]));
+  let go = (d) => setAct((a) => (a + d + n) % n);
+  return PH(
+    `section`,
+    { id: `styles`, ref: sec, className: `qd-sec qd-styles` },
+    PH(`h2`, { className: `qd-h2 qd-rv font-display` }, `120+ caption styles, `, PH(`span`, { className: `gradient-text` }, `ready to use`)),
+    PH(`p`, { className: `qd-lead qd-rv` }, `Clean, viral, kinetic, glossy, neon and cinematic looks. Pick one, then change every colour, size and position yourself.`),
+    PH(
+      `div`,
+      { className: `qd-cf`, onMouseEnter: () => setHov(!0), onMouseLeave: () => setHov(!1), role: `group`, "aria-label": `Caption style previews` },
+      ids.map((id, i) => {
+        let off = ((i - act + n + Math.floor(n / 2)) % n) - Math.floor(n / 2),
+          tpl = qdTpl(id);
+        return PH(
+          `button`,
+          { key: id, className: `qd-cf-card` + (off === 0 ? ` on` : ``), style: { "--off": off, "--abs": Math.abs(off), zIndex: 10 - Math.abs(off), pointerEvents: Math.abs(off) > 3 ? `none` : `auto`, opacity: Math.abs(off) > 3 ? 0 : 1 }, onClick: () => setAct(i), "aria-label": `Show ${tpl.name}`, "aria-current": off === 0 },
+          PH(`canvas`, { ref: (el) => (cvs.current[i] = el), width: 270, height: 480 }),
+        );
+      }),
+    ),
+    PH(`p`, { className: `qd-cf-name`, "aria-live": `polite` }, ids[act] && qdTpl(ids[act]) ? qdTpl(ids[act]).name + ` · ` + qdTpl(ids[act]).blurb : ``),
+    PH(
+      `div`,
+      { className: `qd-cf-nav` },
+      PH(`button`, { className: `btn btn-sm`, onClick: () => go(-1), "aria-label": `Previous style` }, `‹`),
+      ids.map((id, i) => PH(`button`, { key: id, className: `qd-dotb` + (i === act ? ` on` : ``), onClick: () => setAct(i), "aria-label": `Style ${i + 1}` })),
+      PH(`button`, { className: `btn btn-sm`, onClick: () => go(1), "aria-label": `Next style` }, `›`),
+    ),
+  );
+}
+function QdLang() {
+  let list = Wn.filter((w) => w.code !== `auto`),
+    [i, setI] = (0, l.useState)(0);
+  return (
+    (0, l.useEffect)(() => {
+      if (qdReduce()) return;
+      let t = setInterval(() => setI((x) => (x + 1) % list.length), 1500);
+      return () => clearInterval(t);
+    }, [list.length]),
+    PH(
+      `section`,
+      { id: `languages`, className: `qd-sec` },
+      PH(`h2`, { className: `qd-h2 qd-rv font-display` }, `Made for the way `, PH(`span`, { className: `gradient-text` }, `you speak`)),
+      PH(`p`, { className: `qd-lead qd-rv` }, `Pick the spoken language, and the captions follow what the speaker actually says, in Urdu, Hindi, Roman Urdu and more.`),
+      PH(
+        `div`,
+        { className: `qd-chips` },
+        list.map((w, k) =>
+          PH(`span`, { key: w.code, className: `qd-chip qd-rv` + (k === i ? ` on` : ``), style: { "--i": k } }, w.label.split(` (`)[0], w.native !== w.label ? PH(`span`, { dir: `auto`, className: `qd-chip-n` }, w.native) : null),
+        ),
+      ),
+    )
+  );
+}
+function QdQuote() {
+  return PH(
+    `section`,
+    { className: `qd-sec qd-quote` },
+    PH(`p`, { className: `qd-quote-t qd-rv font-display` }, `“Your video never leaves `, PH(`span`, { className: `gradient-text` }, `your device`), `”`),
+    PH(`p`, { className: `qd-lead qd-rv` }, `Transcription, editing and export all run inside this browser tab.`),
+    PH(`ul`, { className: `qd-tags qd-rv` }, [`Private by design`, `Free to use`, `Runs in your browser`].map((x) => PH(`li`, { key: x }, x))),
+  );
+}
+var QdStoryText = `Qureshi Designer was built by Sheraz Qureshi and Usman Qureshi, a web developer and a video editor. Captions for Urdu, Hindi and Roman Urdu are often an afterthought. We wanted captions that follow what the speaker really says, look good enough to post, and never ask your video to leave your phone or laptop. So we built the tool we wanted to edit with, and we keep improving it with every video we caption ourselves.`;
+function QdStory() {
+  return PH(
+    `section`,
+    { className: `qd-sec qd-story` },
+    PH(`h2`, { className: `qd-h2 qd-rv font-display` }, `Why we built `, PH(`span`, { className: `gradient-text` }, `Qureshi Designer`)),
+    PH(`p`, { className: `qd-story-p` }, QdStoryText.split(` `).map((w, i) => PH(`span`, { key: i, className: `qd-sw` }, w + ` `))),
+  );
+}
+function QdFx() {
+  return (
+    (0, l.useEffect)(() => {
+      let reduce = qdReduce(),
+        root = document.documentElement,
+        els = [...document.querySelectorAll(`.qd-rv`)],
+        io = null;
+      if (reduce || typeof IntersectionObserver > `u`) els.forEach((e) => e.classList.add(`in`));
+      else {
+        root.classList.add(`qd-fx`);
+        io = new IntersectionObserver(
+          (es) =>
+            es.forEach((en) => {
+              en.isIntersecting && (en.target.classList.add(`in`), io.unobserve(en.target));
+            }),
+          { threshold: 0.12, rootMargin: `0px 0px -6% 0px` },
+        );
+        els.forEach((e) => io.observe(e));
+      }
+      let hero = document.querySelector(`.qd-hero-in`),
+        story = document.querySelector(`.qd-story`),
+        words = [...document.querySelectorAll(`.qd-sw`)],
+        raf = 0,
+        upd = () => {
+          raf = 0;
+          let vh = window.innerHeight;
+          if (hero && !reduce) {
+            let r = hero.getBoundingClientRect(),
+              p = Math.min(1, Math.max(0, -r.top / (r.height * 0.85)));
+            hero.style.setProperty(`--hp`, p.toFixed(3));
+          }
+          if (story && words.length) {
+            let r = story.getBoundingClientRect(),
+              p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.55 + r.height * 0.45))),
+              k = words.length;
+            words.forEach((w, i) => {
+              let o = reduce ? 1 : Math.min(1, Math.max(0, p * (k + 6) - i) / 4);
+              w.style.opacity = (0.16 + 0.84 * o).toFixed(2);
+            });
+          }
+        },
+        onScroll = () => {
+          raf || (raf = requestAnimationFrame(upd));
+        };
+      return (
+        window.addEventListener(`scroll`, onScroll, { passive: !0 }),
+        window.addEventListener(`resize`, onScroll),
+        upd(),
+        () => {
+          (window.removeEventListener(`scroll`, onScroll), window.removeEventListener(`resize`, onScroll), io && io.disconnect(), root.classList.remove(`qd-fx`), raf && cancelAnimationFrame(raf));
+        }
+      );
+    }, []),
+    null
+  );
+}
+
 function ai({ children: e }) {
   let { t } = S(),
     n = ue() === !0;
   return (0, _.jsxs)(`div`, {
     children: [
-      (0, _.jsx)(QdAbout, {}),
-      (0, _.jsx)(`section`, {
-        id: `tool`,
-        className: `hero-glow`,
-        children: (0, _.jsxs)(`div`, {
-          className: `mx-auto max-w-5xl px-4 pt-14 pb-6 text-center`,
-          children: [
-            (0, _.jsx)(`p`, {
-              className: `label mb-3`,
-              children: t(`tagline`),
-            }),
-            (0, _.jsxs)(`h1`, {
-              className: `font-display text-4xl font-extrabold leading-tight sm:text-6xl`,
-              children: [
-                `Captions that look `,
-                (0, _.jsx)(`span`, {
-                  className: `gradient-text`,
-                  children: `designed`,
-                }),
-                `,`,
-                (0, _.jsx)(`br`, { className: `hidden sm:block` }),
-                ` made on your own device`,
-              ],
-            }),
-            (0, _.jsx)(`p`, {
-              className: `mx-auto mt-4 max-w-2xl text-mute`,
-              children: `Upload a video, let Whisper write the captions in your language, polish every word, style it and export. Nothing is uploaded, nothing is paid for.`,
-            }),
-          ],
-        }),
-      }),
-      e,
+      PH(
+        `section`,
+        { id: `tool`, className: `hero-glow qd-hero` },
+        PH(`div`, { className: `qd-hero-bg`, "aria-hidden": !0 }),
+        PH(
+          `div`,
+          { className: `mx-auto max-w-5xl px-4 pt-14 pb-12 text-center qd-hero-in` },
+          PH(`p`, { className: `qd-pill` }, PH(`span`, { className: `qd-dot` }), t(`tagline`)),
+          PH(`h1`, { className: `qd-h1 font-display` }, `Captions that look `, PH(`span`, { className: `gradient-text` }, `designed`), `,`, PH(`br`, { className: `hidden sm:block` }), ` made on your own device`),
+          PH(`p`, { className: `qd-sub` }, `Upload a video, let Whisper write the captions in your language, polish every word, style it and export. Nothing is uploaded, nothing is paid for.`),
+          PH(
+            `div`,
+            { className: `qd-cta-row` },
+            PH(`a`, { href: `#upload`, className: `btn btn-primary qd-cta`, onClick: (ev) => { let u = document.getElementById(`upload`); u && (ev.preventDefault(), u.scrollIntoView({ behavior: `smooth`, block: `center` })); } }, t(`start`), ` ↗`),
+            PH(`a`, { href: `#styles`, className: `btn qd-cta` }, `See the styles`),
+          ),
+          PH(`ul`, { className: `qd-trust` }, [`Runs in your browser`, `Nothing is uploaded`, `Free to use`].map((x) => PH(`li`, { key: x }, PH(`span`, { "aria-hidden": !0 }, `✓`), x))),
+        ),
+      ),
+      PH(`div`, { id: `upload`, className: `qd-upload` }, e),
+      PH(QdLang, null),
+      PH(QdStyles, null),
+      PH(QdQuote, null),
       (0, _.jsx)(QdWhy, {}),
       (0, _.jsxs)(`section`, {
         className: `mx-auto max-w-5xl px-4 py-12`,
         id: `features`,
         children: [
           (0, _.jsx)(`h2`, {
-            className: `font-display mb-6 text-2xl font-bold`,
+            className: `font-display mb-6 text-2xl font-bold qd-rv`,
             children: t(`features`),
           }),
           (0, _.jsx)(`div`, {
             className: `grid gap-4 sm:grid-cols-2 lg:grid-cols-3`,
-            children: ti.map(([e, t]) =>
+            children: ti.map(([e, t], qi2) =>
               (0, _.jsxs)(
                 `div`,
                 {
-                  className: `card p-5`,
+                  style: { "--i": qi2 },
+                  className: `card p-5 qd-rv qd-lift`,
                   children: [
                     (0, _.jsx)(`h3`, {
                       className: `font-semibold`,
@@ -18706,7 +18928,7 @@ function ai({ children: e }) {
         id: `how`,
         children: [
           (0, _.jsx)(`h2`, {
-            className: `font-display mb-6 text-2xl font-bold`,
+            className: `font-display mb-6 text-2xl font-bold qd-rv`,
             children: t(`how`),
           }),
           (0, _.jsx)(`ol`, {
@@ -18715,7 +18937,8 @@ function ai({ children: e }) {
               (0, _.jsxs)(
                 `li`,
                 {
-                  className: `card p-5`,
+                  style: { "--i": n },
+                  className: `card p-5 qd-rv qd-lift`,
                   children: [
                     (0, _.jsx)(`span`, {
                       className: `font-display text-3xl font-extrabold text-accent`,
@@ -18737,6 +18960,8 @@ function ai({ children: e }) {
           }),
         ],
       }),
+      (0, _.jsx)(QdAbout, {}),
+      PH(QdStory, null),
       (0, _.jsx)(`section`, {
         className: `mx-auto max-w-5xl px-4 py-8`,
         children: (0, _.jsxs)(`div`, {
@@ -18818,6 +19043,7 @@ function ai({ children: e }) {
           ],
         }),
       }),
+      PH(QdFx, null),
     ],
   });
 }
@@ -24880,7 +25106,7 @@ function To() {
   return (0, _.jsxs)(`div`, {
     dir: void 0,
     children: [
-      (0, _.jsx)(ee, { onHome: k }),
+      (0, _.jsx)(ee, { onHome: k, nav: t === `home` }),
       t === `editor` && g
         ? (0, _.jsx)(
             Qa,
