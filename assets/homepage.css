@@ -1,3 +1,4 @@
+html{scroll-behavior:smooth}
 /* Qureshi Designer homepage: floating nav, hero, coverflow, scroll reveals */
 .qd-home-hdr{position:sticky;top:10px;margin:10px auto 0;max-width:1100px;width:calc(100% - 24px);border:1px solid var(--line)!important;border-radius:999px;background:color-mix(in srgb,var(--panel) 72%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 40px -18px #000}
 .qd-nav{display:none;gap:4px;margin-left:auto;margin-right:auto}
@@ -19,7 +20,7 @@
 @keyframes qd-up{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 @keyframes qd-pulse{70%{box-shadow:0 0 0 9px #0000}100%{box-shadow:0 0 0 0 #0000}}
 .qd-upload{scroll-margin-top:90px}
-.qd-sec{max-width:72rem;margin:0 auto;padding:4.5rem 1rem;text-align:center;position:relative}
+.qd-sec{max-width:72rem;margin:0 auto;padding:3rem 1rem;text-align:center;position:relative}
 .qd-h2{font-size:clamp(1.8rem,4.4vw,3.2rem);line-height:1.1;font-weight:800;letter-spacing:-.015em}
 .qd-lead{max-width:38rem;margin:14px auto 0;color:var(--mute)}
 .qd-fx .qd-rv{opacity:0;transform:translateY(26px);filter:blur(10px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s;transition-delay:calc(var(--i,0)*70ms)}
@@ -53,3 +54,6 @@ transform:translate(-50%,-50%) translateX(calc(var(--off)*62%)) rotateY(calc(var
 .qd-story-p{margin-top:28px;font-size:clamp(1.25rem,2.8vw,2rem);line-height:1.35;font-weight:600;text-align:left}
 .qd-sw{opacity:.16;transition:opacity .15s linear}
 @media(prefers-reduced-motion:reduce){.qd-hero-in{filter:none!important;transform:none!important;opacity:1!important}.qd-pill,.qd-h1,.qd-sub,.qd-cta-row,.qd-trust{animation:none}.qd-cf-card{transition:none}.qd-sw{opacity:1!important}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#about{scroll-margin-top:100px}.qd-home-hdr~*>#about,#about{margin-top:16px}

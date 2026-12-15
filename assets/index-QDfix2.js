@@ -18830,6 +18830,9 @@ function QdFx() {
         upd = () => {
           raf = 0;
           let vh = window.innerHeight;
+          els.forEach((e) => {
+            !e.classList.contains(`in`) && e.getBoundingClientRect().top < vh * 0.92 && e.classList.add(`in`);
+          });
           if (hero && !reduce) {
             let r = hero.getBoundingClientRect(),
               p = Math.min(1, Math.max(0, -r.top / (r.height * 0.85)));
@@ -18866,6 +18869,7 @@ function ai({ children: e }) {
     n = ue() === !0;
   return (0, _.jsxs)(`div`, {
     children: [
+      (0, _.jsx)(QdAbout, {}),
       PH(
         `section`,
         { id: `tool`, className: `hero-glow qd-hero` },
@@ -18960,7 +18964,6 @@ function ai({ children: e }) {
           }),
         ],
       }),
-      (0, _.jsx)(QdAbout, {}),
       PH(QdStory, null),
       (0, _.jsx)(`section`, {
         className: `mx-auto max-w-5xl px-4 py-8`,
