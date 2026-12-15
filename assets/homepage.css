@@ -77,3 +77,4 @@ html{scroll-behavior:smooth}
 .qd-sw{opacity:.16;transition:opacity .15s linear}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.qd-hero-in{transform:none!important;opacity:1!important}.qd-h1,.qd-sub,.qd-cta-row,.qd-trust,.qd-reel{animation:none}.qd-tick-in,.qd-ph,.qd-rec{animation:none}.qd-sw{opacity:1!important}}
 #about{scroll-margin-top:80px}
+.qd-social{gap:5px}.qd-social a{width:30px;height:30px}.qd-social svg{width:16px;height:16px}
