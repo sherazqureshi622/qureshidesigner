@@ -4,11 +4,18 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:Poppins,system-ui
 a{color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .aud-hide-sm{display:none}@media(min-width:700px){.aud-hide-sm{display:inline-flex}}
-header .mx-auto{display:flex;align-items:center;gap:12px;max-width:1600px;margin:0 auto;padding:10px 16px}
-header .ml-auto{margin-left:auto;display:flex;align-items:center;gap:8px}
-.qd-logo-img{height:34px;width:auto;display:block}.qd-logo-light{display:none}
+.aud-hdr{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.aud-hdr-in{display:flex;align-items:center;gap:10px;max-width:1600px;margin:0 auto;padding:10px 16px}
+.aud-logo{flex:0 0 auto;display:block}
+.aud-hdr-r{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.aud-hdr-r .field{width:auto;max-width:150px;min-height:2.4rem;padding:.3rem .6rem}
+.qd-logo-img{height:34px;width:auto;max-width:none;display:block}.qd-logo-light{display:none}
 html:not(.dark) .qd-logo-dark{display:none}html:not(.dark) .qd-logo-light{display:block}
-.field{width:auto}
+.qd-nav{display:none}@media(min-width:1060px){.qd-nav{display:flex;flex:1;justify-content:center}.aud-hdr-r{margin-left:0}.aud-mnav{display:none!important}}
+.aud-mnav{display:flex;border-top:1px solid var(--line)}
+.aud-mnav a{flex:1;text-align:center;padding:.6rem .5rem;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);text-decoration:none;border-bottom:2px solid transparent}
+.aud-mnav a.on{color:var(--fg);border-bottom-color:var(--accent);font-weight:600}
+@media(max-width:420px){.aud-hdr-r{gap:8px}.aud-hdr-r .field{max-width:104px;font-size:.8rem}.aud-hdr-in{padding:8px 12px;gap:8px}.qd-logo-img{height:30px}}
 .btn{display:inline-flex;cursor:pointer;font:inherit;font-size:.85rem;padding:.45rem 1rem;user-select:none}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .btn-sm{min-height:2rem;padding:.25rem .8rem;font-size:.78rem}

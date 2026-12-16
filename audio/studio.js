@@ -31,11 +31,17 @@
   };
   fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
     var u = j && j.user, box = $('auth');
-    if (!u) { box.innerHTML = '<a class="btn btn-sm" href="/api/auth/google/start?return=/audio/">Sign in</a>'; return; }
-    var a = '<span style="display:inline-flex;align-items:center;gap:8px"><img alt="" width="28" height="28" style="border-radius:50%" src="/api/avatar?e=' + encodeURIComponent(u.email) + '">' +
-      (u.admin ? '<a class="btn btn-sm" href="/admin">Admin</a>' : '') + '<a class="btn btn-sm" href="#" id="so">Sign out</a></span>';
-    box.innerHTML = a;
-    $('so').onclick = function (e) { e.preventDefault(); fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }).then(function () { location.reload(); }); };
+    if (!u) { box.innerHTML = '<a class="qdx-signin" href="/api/auth/google/start?return=/audio/">Sign in</a>'; return; }
+    var esc = function (t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    box.innerHTML = '<button type="button" class="qdx-avatar" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"><img alt="" src="' + esc(u.picture || '/img/icon-192.png') + '"></button>' +
+      '<div class="qdx-pop card" hidden><div class="qdx-who" style="padding:.5rem .7rem"><strong style="display:block;font-size:.9rem">' + esc(u.name) + '</strong><span style="font-size:.75rem;color:var(--mute)">' + esc(u.email) + '</span></div>' +
+      '<a href="/">Caption studio</a><a href="/audio/">Audio Studio</a>' + (u.isAdmin ? '<a href="/admin">Admin panel</a>' : '') + '<button type="button" id="so">Sign out</button></div>';
+    var btn = box.querySelector('.qdx-avatar'), pop = box.querySelector('.qdx-pop');
+    function close() { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    btn.onclick = function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; btn.setAttribute('aria-expanded', String(!pop.hidden)); };
+    document.addEventListener('click', function (e) { if (!box.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    $('so').onclick = function () { fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }).then(function () { location.reload(); }); };
   }).catch(function () {});
 
   // ---------- worker

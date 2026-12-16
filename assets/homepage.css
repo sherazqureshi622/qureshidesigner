@@ -105,3 +105,5 @@ html{scroll-behavior:smooth}
 .qdx-promo:hover{border-color:var(--accent)}
 .qdx-promo-ic{width:36px;height:36px;border-radius:10px;background:var(--accent-grad-flat);color:var(--accent-fg);display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;flex:none}
 @media(max-width:520px){.qdx-promo .btn{display:none}}
+@media(max-width:700px){.qdx-menu{position:static}.qdx-pop{position:fixed;left:12px;right:12px;top:auto;min-width:0;margin-top:8px;max-height:70vh;overflow:auto}}
+.qdx-pop .qdx-who{overflow-wrap:anywhere}

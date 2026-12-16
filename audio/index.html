@@ -24,18 +24,18 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Qureshi Designer Audio Studio","url":"https://qureshidesigner.pages.dev/audio/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free in-browser audio cleaner: noise reduction, echo removal, voice EQ, loudness and effects."}</script>
 </head>
 <body>
-<header class="glass-bar sticky top-0 z-40 border-b border-line qd-home-hdr">
-  <div class="mx-auto flex max-w-[1600px] items-center gap-3 px-4 py-2.5">
-    <a href="/" class="rounded-lg" aria-label="Qureshi Designer home"><span class="inline-flex items-center"><img class="qd-logo-img qd-logo-dark" src="/img/logo.png" alt="Qureshi Designer"><img class="qd-logo-img qd-logo-light" src="/img/logo-light.png" alt="" aria-hidden="true"></span></a>
+<header class="aud-hdr">
+  <div class="aud-hdr-in">
+    <a href="/" class="aud-logo" aria-label="Qureshi Designer home"><img class="qd-logo-img qd-logo-dark" src="/img/logo.png" alt="Qureshi Designer"><img class="qd-logo-img qd-logo-light" src="/img/logo-light.png" alt="" aria-hidden="true"></a>
     <nav class="qd-nav" aria-label="Sections"><a href="/">Captions</a><a href="/audio/" class="on" aria-current="page">Audio Studio</a></nav>
-    <div class="ml-auto flex items-center gap-2">
-      <a class="btn btn-sm aud-hide-sm" href="/">Captions</a>
-      <div id="auth"></div>
-      <select id="theme" class="field !w-auto !py-1" aria-label="Colour theme" title="Colour theme">
+    <div class="aud-hdr-r">
+      <div id="auth" class="qdx-menu"></div>
+      <select id="theme" class="field" aria-label="Colour theme" title="Colour theme">
         <option value="dark">Dark</option><option value="light">Light</option><option value="ocean">Ocean Blue</option><option value="emerald">Emerald</option><option value="royal">Royal Purple</option><option value="sunset">Sunset</option><option value="crimson">Crimson</option><option value="neon">Neon Pink</option><option value="rose">Rose Light</option><option value="mint">Mint Light</option><option value="sky">Sky Light</option>
       </select>
     </div>
   </div>
+  <nav class="aud-mnav" aria-label="Sections"><a href="/">Captions</a><a href="/audio/" aria-current="page" class="on">Audio Studio</a></nav>
 </header>
 
 <main class="aud" id="app">
