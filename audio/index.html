@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Audio Cleaner: Noise, Echo and Voice Effects | Qureshi Designer</title>
+<meta name="description" content="Clean voice recordings in your browser. Remove background noise, cut echo and room reverb, fix clicks, level the volume, polish the voice with EQ and add effects. Free, private, nothing is uploaded.">
+<link rel="canonical" href="https://qureshidesigner.pages.dev/audio/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qureshi Designer">
+<meta property="og:title" content="Free Audio Cleaner: Noise, Echo and Voice Effects | Qureshi Designer">
+<meta property="og:description" content="Remove noise and echo from voice recordings, polish the sound and add effects. Runs in your browser, nothing is uploaded.">
+<meta property="og:url" content="https://qureshidesigner.pages.dev/audio/">
+<meta property="og:image" content="https://qureshidesigner.pages.dev/img/og-qureshi-designer.png">
+<meta name="theme-color" content="#0a0910">
+<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('qd-theme');if(/^(light|rose|mint|sky)$/.test(t))document.documentElement.classList.remove('dark');if(/^(ocean|emerald|royal|sunset|crimson|neon|rose|mint|sky)$/.test(t))document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/index-BqSd-E0k.css">
+<link rel="stylesheet" href="/assets/homepage.css">
+<link rel="stylesheet" href="/audio/studio.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Qureshi Designer Audio Studio","url":"https://qureshidesigner.pages.dev/audio/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free in-browser audio cleaner: noise reduction, echo removal, voice EQ, loudness and effects."}</script>
+</head>
+<body>
+<header class="glass-bar sticky top-0 z-40 border-b border-line qd-home-hdr">
+  <div class="mx-auto flex max-w-[1600px] items-center gap-3 px-4 py-2.5">
+    <a href="/" class="rounded-lg" aria-label="Qureshi Designer home"><span class="inline-flex items-center"><img class="qd-logo-img qd-logo-dark" src="/img/logo.png" alt="Qureshi Designer"><img class="qd-logo-img qd-logo-light" src="/img/logo-light.png" alt="" aria-hidden="true"></span></a>
+    <nav class="qd-nav" aria-label="Sections"><a href="/">Captions</a><a href="/audio/" class="on" aria-current="page">Audio Studio</a></nav>
+    <div class="ml-auto flex items-center gap-2">
+      <a class="btn btn-sm aud-hide-sm" href="/">Captions</a>
+      <div id="auth"></div>
+      <select id="theme" class="field !w-auto !py-1" aria-label="Colour theme" title="Colour theme">
+        <option value="dark">Dark</option><option value="light">Light</option><option value="ocean">Ocean Blue</option><option value="emerald">Emerald</option><option value="royal">Royal Purple</option><option value="sunset">Sunset</option><option value="crimson">Crimson</option><option value="neon">Neon Pink</option><option value="rose">Rose Light</option><option value="mint">Mint Light</option><option value="sky">Sky Light</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="aud" id="app">
+  <section class="aud-intro">
+    <p class="qd-kick">Audio Studio</p>
+    <h1 class="font-display">Clean, polish and style your voice</h1>
+    <p class="aud-sub">Remove noise and echo, even out the volume, shape the tone and add effects. It all runs in your browser, so your audio is never uploaded.</p>
+  </section>
+
+  <section class="card aud-deck" aria-label="Audio editor">
+    <div class="aud-deck-top">
+      <span class="aud-led" id="led" aria-hidden="true"></span>
+      <strong class="aud-title">Voice cleanup unit</strong>
+      <span class="aud-model">QD-01</span>
+      <span class="aud-status" id="status" role="status" aria-live="polite">Open a file or try the demo sound</span>
+      <span class="aud-grow"></span>
+      <div class="aud-seg" id="viewSeg" role="group" aria-label="Display"><button type="button" data-v="wave" class="on">Waveform</button><button type="button" data-v="spec">Spectrum</button></div>
+    </div>
+
+    <div class="aud-screen" id="screen">
+      <canvas id="cv" aria-label="Waveform. Click to move the playhead"></canvas>
+      <div class="aud-empty" id="empty">
+        <p class="aud-empty-t">Drop an audio or video file here</p>
+        <p class="aud-empty-s">WAV, MP3, M4A, OGG, MP4, MOV, WEBM</p>
+        <div class="aud-empty-b"><label class="btn btn-primary">Open file<input id="file" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.mp4,.mov,.webm,.mkv" class="sr-only"></label><button type="button" class="btn" id="demo">Try the demo sound</button></div>
+      </div>
+      <div class="aud-time" id="time" aria-hidden="true">0:00.0 / 0:00.0</div>
+    </div>
+
+    <div class="aud-transport">
+      <button type="button" class="btn btn-primary aud-play" id="play" disabled aria-label="Play">Play</button>
+      <button type="button" class="btn" id="loop" aria-pressed="false" disabled>Loop</button>
+      <div class="aud-seg" id="abSeg" role="group" aria-label="Listen to"><button type="button" data-m="orig" disabled>Original</button><button type="button" data-m="proc" class="on" disabled>Clean</button></div>
+      <label class="aud-chk" title="Plays the original at the same loudness as the clean version, so the comparison is fair"><input type="checkbox" id="match" checked> Level-match</label>
+      <span class="aud-grow"></span>
+      <div class="aud-meter" aria-label="Output level"><div class="aud-meter-bar"><i id="meterBar"></i></div><span id="meterTxt">-- dB</span></div>
+      <div class="aud-lufs" id="lufs">-- LUFS</div>
+      <label class="btn btn-sm">Open file<input id="file2" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.mp4,.mov,.webm,.mkv" class="sr-only"></label>
+    </div>
+
+    <div class="aud-presets" id="presets" role="group" aria-label="Quick presets"></div>
+  </section>
+
+  <section class="card aud-panel" aria-label="Controls">
+    <div class="aud-tabs" id="tabs" role="tablist">
+      <button type="button" role="tab" data-t="basic" aria-selected="true">Basic</button>
+      <button type="button" role="tab" data-t="adv" aria-selected="false">Advanced</button>
+      <button type="button" role="tab" data-t="fx" aria-selected="false">FX</button>
+    </div>
+
+    <div class="aud-tabbody" id="tab-basic" role="tabpanel">
+      <div class="aud-sec"><div class="aud-sec-h"><span>01</span> Cleanup <label class="aud-chk aud-right"><input type="checkbox" id="cleanOn" checked> On</label></div>
+        <div class="aud-knobs" id="k-clean"></div>
+        <div class="aud-row"><span class="aud-lbl">Room size</span><div class="aud-seg" id="roomSeg" role="group" aria-label="Room size"><button type="button" data-r="small" class="on">Small</button><button type="button" data-r="medium">Medium</button><button type="button" data-r="large">Large</button></div><span class="aud-hint" id="echoInfo"></span></div>
+      </div>
+      <div class="aud-sec"><div class="aud-sec-h"><span>02</span> Loudness</div>
+        <div class="aud-row"><div class="aud-seg" id="loudSeg" role="group" aria-label="Loudness target"></div></div>
+        <p class="aud-note">Loudness is matched last, after every effect, with a safety limiter at -1 dB so it never clips.</p>
+      </div>
+    </div>
+
+    <div class="aud-tabbody" id="tab-adv" role="tabpanel" hidden>
+      <div class="aud-sec"><div class="aud-sec-h"><span>01</span> Voice EQ</div>
+        <div class="aud-row"><span class="aud-lbl">Preset</span><select id="eqPreset" class="field !w-auto"></select></div>
+        <div class="aud-knobs" id="k-eq"></div>
+        <p class="aud-note">Tip: keep Saturation low (10 to 30) for natural speech.</p>
+      </div>
+      <div class="aud-sec"><div class="aud-sec-h"><span>02</span> 10-band equalizer <button type="button" class="btn btn-sm aud-right" id="eqReset">Reset</button></div>
+        <div class="aud-bands" id="bands"></div>
+      </div>
+    </div>
+
+    <div class="aud-tabbody" id="tab-fx" role="tabpanel" hidden>
+      <div class="aud-fxgrid">
+        <div class="aud-sec"><div class="aud-sec-h"><span>A</span> Delay and echo</div><div class="aud-knobs" id="k-delay"></div></div>
+        <div class="aud-sec"><div class="aud-sec-h"><span>B</span> Character</div><div class="aud-chips" id="charChips"></div><div class="aud-knobs" id="k-char"></div></div>
+        <div class="aud-sec"><div class="aud-sec-h"><span>C</span> Choir</div><div class="aud-row"><div class="aud-seg" id="choirSeg" role="group" aria-label="Choir voices"></div></div><div class="aud-knobs" id="k-choir"></div></div>
+        <div class="aud-sec"><div class="aud-sec-h"><span>D</span> Stereo width</div><div class="aud-knobs" id="k-width"></div><p class="aud-note">A mono file is saved as stereo when width is used.</p></div>
+        <div class="aud-sec"><div class="aud-sec-h"><span>E</span> Ending</div><div class="aud-knobs" id="k-end"></div></div>
+        <div class="aud-sec"><div class="aud-sec-h"><span>F</span> Pitch</div><div class="aud-chips" id="pitchChips"></div><div class="aud-knobs" id="k-pitch"></div><p class="aud-note">Pitch changes do not change the speed.</p></div>
+      </div>
+      <div class="aud-row"><button type="button" class="btn btn-sm" id="fxOff">All effects off</button><span class="aud-note">Effects are applied before loudness is matched.</span></div>
+    </div>
+  </section>
+
+  <section class="card aud-panel aud-export" aria-label="Export">
+    <div class="aud-sec-h"><span>03</span> Export</div>
+    <div class="aud-row">
+      <div class="aud-seg" id="fmtSeg" role="group" aria-label="File format"><button type="button" data-f="wav" class="on">WAV (best quality)</button><button type="button" data-f="mp3">MP3 192 kbps</button></div>
+      <button type="button" class="btn btn-primary" id="dl" disabled>Download</button>
+      <span class="aud-hint" id="dlInfo"></span>
+    </div>
+    <p class="aud-note">Your audio is processed in your browser and never uploaded. MP3 encoding uses LAME (LGPL). Want captions? Clean your audio here first, then use it in the <a href="/">caption studio</a> for better accuracy.</p>
+  </section>
+
+  <section class="aud-seo">
+    <h2 class="font-display">What the Audio Studio does</h2>
+    <div class="aud-seo-grid">
+      <div class="card"><h3>Noise cancellation</h3><p>Learns the steady background sound from the quiet moments of your recording (fan, hum, hiss, street) and turns it down while keeping the voice natural.</p></div>
+      <div class="card"><h3>Echo and room removal</h3><p>Finds repeating echoes and removes them, and reduces room reverb so a voice recorded in an empty room sounds close and clear.</p></div>
+      <div class="card"><h3>Voice polish</h3><p>Fix clicks, soften harsh S sounds, even out loud and quiet parts, shape the tone with EQ and match a loudness target for YouTube, podcasts or broadcast.</p></div>
+      <div class="card"><h3>Effects</h3><p>Radio, walkie talkie, megaphone, underwater, choir, delay, pitch changes and more, with fades and an echo tail for endings.</p></div>
+    </div>
+    <h2 class="font-display" style="margin-top:2rem">Questions</h2>
+    <details class="card aud-faq"><summary>Is my audio uploaded?</summary><p>No. Everything runs on your device in this browser tab. Nothing is sent to a server.</p></details>
+    <details class="card aud-faq"><summary>Which files can I open?</summary><p>WAV, MP3, M4A, OGG and most video files (MP4, MOV, WEBM). For a video, the audio track is cleaned and saved as a WAV or MP3 file.</p></details>
+    <details class="card aud-faq"><summary>How long can the file be?</summary><p>Files up to about 20 minutes work well on a laptop. Longer files need more memory and can be slow, especially on a phone.</p></details>
+    <details class="card aud-faq"><summary>Will this improve my captions?</summary><p>Yes, clean audio is easier for speech recognition. Export the cleaned file and use it in the caption studio.</p></details>
+  </section>
+</main>
+<footer class="border-t border-line py-8 text-center text-sm text-mute"><p><span class="wordmark">Qureshi</span> Designer. Free to use. Made by Sheraz Qureshi and Usman Qureshi.</p></footer>
+
+<script src="/audio/dsp.js"></script>
+<script src="/audio/studio.js"></script>
+</body>
+</html>

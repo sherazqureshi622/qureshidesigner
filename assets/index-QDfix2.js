@@ -14441,11 +14441,12 @@ function ee({ onHome: e, children: t, nav: navOn }) {
             "aria-label": `Home`,
             children: (0, _.jsx)(v, {}),
           }),
-          navOn ? PH(`nav`, { className: `qd-nav`, "aria-label": `Sections` }, [[`#about`, `About`], [`#languages`, `Languages`], [`#styles`, `Styles`], [`#features`, `Features`], [`#how`, `How it works`], [`#faq`, `FAQ`]].map(([h, x]) => PH(`a`, { key: h, href: h }, x))) : null,
+          navOn ? PH(`nav`, { className: `qd-nav`, "aria-label": `Sections` }, [[`#about`, `About`], [`#languages`, `Languages`], [`#styles`, `Styles`], [`#features`, `Features`], [`#how`, `How it works`], [`/audio/`, `Audio Studio`], [`#faq`, `FAQ`]].map(([h, x]) => PH(`a`, { key: h, href: h }, x))) : null,
           (0, _.jsxs)(`div`, {
             className: `ml-auto flex items-center gap-2`,
             children: [
               t,
+              (0, _.jsx)(QDX_AuthMenu, {}),
               (0, _.jsx)(`label`, {
                 className: `sr-only`,
                 htmlFor: `ui-lang`,
@@ -17742,7 +17743,7 @@ function ei(e, t, n = `text/plain;charset=utf-8`) {
 var ti = [
     [
       `Private by design`,
-      `Your video never leaves your device. Transcription, editing and rendering all happen inside this browser tab.`,
+      `Your video file never leaves your device. Only its audio is sent over an encrypted connection to be transcribed, and we do not store it. Editing and rendering happen inside this browser tab.`,
     ],
     [
       `10 languages`,
@@ -17769,7 +17770,7 @@ var ti = [
     [`Upload`, `Drop in an mp4, mov, webm, mkv, mp3 or wav file.`],
     [
       `Transcribe`,
-      `Pick the spoken language. Whisper runs on your device and shows live progress.`,
+      `Pick the spoken language. A cloud speech AI writes the words and shows live progress.`,
     ],
     [
       `Edit and style`,
@@ -17780,31 +17781,31 @@ var ti = [
   ri = [
     [
       `Is it really free?`,
-      `Yes. There are no accounts, no paid APIs and no servers doing the work, so there is nothing to charge for.`,
+      `Yes. Captions are free. You just continue with Google once to create your account, and there is nothing to pay.`,
     ],
     [
       `Do you see my videos?`,
-      `No. Files are processed locally. The only download is the open Whisper model, which your browser keeps for next time.`,
+      `No. Your video file stays on your device. Only the audio track is sent over an encrypted connection for transcription, and we do not store it. Your captions and style are saved to your account so they follow you to other devices.`,
     ],
     [
       `Why is it slow on my phone or old laptop?`,
-      `The AI runs on your own hardware. A computer with a recent Chrome or Edge and a GPU is much faster than a phone. The Fast model (73 MB) is the best choice on phones, and Lite (39 MB) is the smallest.`,
+      `Transcription runs in the cloud, so it does not depend on your device. Editing and video export do run on your device, so a phone or an older laptop can take longer to render. The optional on-device model (Fast 73 MB, Lite 39 MB) is a backup that works offline.`,
     ],
     [
       `How accurate is Urdu and Hindi?`,
-      `Whisper handles clear speech well, but small browser-sized models make mistakes with fast, noisy or heavily mixed speech. That is why the word-level editor is a core part of the app. Use the Accurate model when quality matters.`,
+      `The default Studio AI engine is a large cloud speech model and is much more accurate with Urdu and Hindi spelling than small browser models. Fast, noisy or heavily mixed speech can still need a fix, which is why the word-level editor is a core part of the app. The Audio Studio can remove noise and echo first for better results.`,
     ],
     [
       `What about Hinglish?`,
-      `Whisper cannot write Roman Hindi directly. We transcribe as Hindi and convert the script to Roman letters on your device. Spellings are chat-style and may need small fixes.`,
+      `Speech engines cannot write Roman Hindi directly. We transcribe as Hindi and convert the script to Roman letters on your device. Spellings are chat-style and may need small fixes.`,
     ],
     [
       `How long can my video be?`,
-      `Under about 10 minutes and 500 MB works best. Longer files can run out of memory on some devices.`,
+      `Under about 10 minutes and 500 MB works best. Longer files are sent in parts, but reading them can run out of memory on some devices.`,
     ],
     [
       `Which browsers work?`,
-      `Chrome and Edge give the best experience (WebGPU and fast MP4 export). Safari and Firefox work, with slower transcription and a real-time recording fallback for video export.`,
+      `Chrome and Edge give the best experience (fast MP4 export). Safari and Firefox work too, with a real-time recording fallback for video export.`,
     ],
   ];
 function ii({ ok: e, label: t, hint: n }) {
@@ -17880,7 +17881,7 @@ function QdAbout() {
                       (0, _.jsx)(`p`, {
                         className: "text-mute",
                         children:
-                          "Qureshi Designer was made by Sheraz Qureshi and Usman Qureshi. It is a free captioning studio that runs in your browser, built so that captions in Urdu, Hindi and Roman Urdu follow what the speaker actually says.",
+                          "Qureshi Designer was made by Sheraz Qureshi and Usman Qureshi. It is a free captioning studio that works in your browser, built so that captions in Urdu, Hindi and Roman Urdu follow what the speaker actually says.",
                       }),
                       (0, _.jsx)(`div`, {
                         children: (0, _.jsx)(`button`, {
@@ -18132,12 +18133,12 @@ function QdWhy() {
             children: [
               (0, _.jsx)(`h3`, {
                 className: "font-semibold",
-                children: "Private on your device",
+                children: "Your video stays with you",
               }),
               (0, _.jsx)(`p`, {
                 className: "mt-1.5 text-sm text-mute",
                 children:
-                  "Your video is not uploaded to a server. The captions are made in your own browser, and nothing here costs money.",
+                  "Your video file is not uploaded. Only its audio is sent securely to be transcribed, and we do not store it. Nothing here costs money.",
               }),
             ],
           }),
@@ -18790,7 +18791,7 @@ function QdQuote() {
     { className: `qd-sec qd-quote` },
     PH(`p`, { className: `qd-kick qd-rv` }, `03  /  PRIVACY`),
     PH(`p`, { className: `qd-quote-t qd-rv font-display` }, `Your video stays `, PH(`span`, { className: `gradient-text` }, `on your device.`)),
-    PH(`p`, { className: `qd-lead qd-rv` }, `Transcription, editing and export all run inside this browser tab.`),
+    PH(`p`, { className: `qd-lead qd-rv` }, `Editing and export run inside this browser tab. Only the audio is sent, securely, to be transcribed.`),
   );
 }
 var QdStoryText = `Qureshi Designer was built by Sheraz Qureshi and Usman Qureshi, a web developer and a video editor. Captions for Urdu, Hindi and Roman Urdu are often an afterthought. We wanted captions that follow what the speaker really says, look good enough to post, and never ask your video to leave your phone or laptop. So we built the tool we wanted to edit with, and we keep improving it with every video we caption ourselves.`;
@@ -18880,15 +18881,15 @@ function ai({ children: e }) {
             `div`,
             { className: `qd-copy` },
             PH(`p`, { className: `qd-kick` }, `00  /  `, t(`tagline`)),
-            PH(`h1`, { className: `qd-h1 font-display` }, `Captions that look `, PH(`span`, { className: `gradient-text` }, `designed`), `, made on your own device`),
-            PH(`p`, { className: `qd-sub` }, `Upload a video, let Whisper write the captions in your language, polish every word, style it and export. Nothing is uploaded, nothing is paid for.`),
+            PH(`h1`, { className: `qd-h1 font-display` }, `Captions that look `, PH(`span`, { className: `gradient-text` }, `designed`), `, made in your browser`),
+            PH(`p`, { className: `qd-sub` }, `Upload a video, let the AI write the captions in your language, polish every word, style it and export. Free to use, and your video file stays on your device.`),
             PH(
               `div`,
               { className: `qd-cta-row` },
               PH(`a`, { href: `#upload`, className: `btn btn-primary qd-cta`, onClick: (ev) => { let u = document.getElementById(`upload`); u && (ev.preventDefault(), u.scrollIntoView({ behavior: `smooth`, block: `center` })); } }, t(`start`)),
               PH(`a`, { href: `#styles`, className: `btn qd-cta` }, `Browse styles`),
             ),
-            PH(`ul`, { className: `qd-trust` }, [`Runs in your browser`, `Nothing is uploaded`, `Free to use`].map((x) => PH(`li`, { key: x }, x))),
+            PH(`ul`, { className: `qd-trust` }, [`Works in your browser`, `Video stays on your device`, `Free to use`].map((x) => PH(`li`, { key: x }, x))),
           ),
           PH(QdReel, null),
         ),
@@ -18980,7 +18981,7 @@ function ai({ children: e }) {
             }),
             (0, _.jsx)(`p`, {
               className: `mt-2 text-sm text-mute`,
-              children: `Everything runs on your device, so speed depends on it. A modern laptop with a GPU can transcribe a few minutes of speech in about the same time it lasts or faster. A phone or an older computer can take several times longer. The first run also downloads the model once (about 39 MB for Lite, 73 MB for Fast and 238 MB for Accurate on phones and CPU).`,
+              children: `Transcription runs on a cloud speech AI, so it does not depend on your device. Editing and video export run on your device, so a phone or an older computer can take longer to render. An optional on-device Whisper model (about 39 MB for Lite, 73 MB for Fast and 238 MB for Accurate on phones and CPU) is kept as an offline backup.`,
             }),
             (0, _.jsxs)(`ul`, {
               className: `mt-4 grid gap-2 sm:grid-cols-3`,
@@ -19046,7 +19047,7 @@ function ai({ children: e }) {
         children: (0, _.jsxs)(`p`, {
           children: [
             (0, _.jsx)(`span`, { className: `wordmark`, children: `Qureshi` }),
-            ` Designer. Free and private. Whisper model by OpenAI, run with transformers.js. Made by Sheraz Qureshi and Usman Qureshi.`,
+            ` Designer. Free to use. Cloud speech AI with an offline Whisper backup by OpenAI. Made by Sheraz Qureshi and Usman Qureshi.`,
           ],
         }),
       }),
@@ -24364,23 +24365,24 @@ var Ka = () =>
     },
   });
 async function qa(e) {
+  QDA.user && (e = { ...e, owner: QDA.user.email });
   try {
     await (await Ka()).put(`projects`, e);
   } catch {}
+  QDX_syncPush(e);
 }
 async function Ja() {
+  let local = [];
   try {
-    return (await (await Ka()).getAll(`projects`)).sort(
-      (e, t) => t.updatedAt - e.updatedAt,
-    );
-  } catch {
-    return [];
-  }
+    local = await (await Ka()).getAll(`projects`);
+  } catch {}
+  return QDX_listProjects(local);
 }
 async function Ya(e) {
   try {
     await (await Ka()).delete(`projects`, e);
   } catch {}
+  QDX_syncDelete(e);
 }
 function Xa(e) {
   if (!e || typeof e != `object` || !Array.isArray(e.captions) || !e.style)
@@ -25042,6 +25044,21 @@ function To() {
   (0, l.useEffect)(() => {
     oe().then(p);
   }, []);
+  let auth = QDX_useAuth(),
+    [loginOpen, setLoginOpen] = (0, l.useState)(!1),
+    [loginMsg, setLoginMsg] = (0, l.useState)(``),
+    [engine, setEngine] = (0, l.useState)(`cloud`),
+    useCloud = engine === `cloud` && !!auth.cfg.transcribe;
+  (0, l.useEffect)(() => {
+    try {
+      let q = new URLSearchParams(location.search).get(`auth_error`);
+      if (q) {
+        setLoginMsg(QDX_authErrors[q] || `Sign-in failed. Please try again.`);
+        setLoginOpen(!0);
+        history.replaceState(null, ``, location.pathname + location.hash);
+      }
+    } catch {}
+  }, []);
   let [g, v] = (0, l.useState)(null),
     [y, b] = (0, l.useState)(null),
     [x, T] = (0, l.useState)(``),
@@ -25060,8 +25077,12 @@ function To() {
     E = () => Ja().then(ae);
   (0, l.useEffect)(() => {
     E();
-  }, [t]);
+  }, [t, auth.user]);
   let D = async (e) => {
+      if (e && !auth.user) {
+        setLoginOpen(!0);
+        return;
+      }
       e &&
         (!bo.test(e.name) &&
         !e.type.startsWith(`video`) &&
@@ -25077,46 +25098,58 @@ function To() {
     },
     O = async () => {
       if (!r) return;
+      if (!auth.user) {
+        setLoginOpen(!0);
+        return;
+      }
       (T(``), (ue.current = { cancelled: !1, tr: null }));
-      let e = ue.current;
+      let e = ue.current,
+        cloud = useCloud;
       (ce({
         step: `audio`,
         audio: 0,
-        download: 0,
+        download: cloud ? 100 : 0,
         transcribe: 0,
         label: `Reading file`,
         dl: ``,
+        cloud,
       }),
         n(`working`));
       try {
         let t = Gn(s),
-          i = t.hinglish ? t.asr || `hindi` : s;
+          i = t.hinglish ? t.asr || `hindi` : s,
+          a = null,
+          o,
+          c,
+          l;
+        let startLocal = () => {
+          a = le(u, i, {
+            onStatus: (e) =>
+              ce((t) => ({
+                ...t,
+                label: e,
+                step: e === `Transcribing` ? `transcribe` : t.step,
+              })),
+            onDownload: (e, t, n) =>
+              ce((r) => ({
+                ...r,
+                download: e,
+                dl: n
+                  ? `${(t / 1048576).toFixed(0)} / ${(n / 1048576).toFixed(0)} MB`
+                  : r.dl,
+              })),
+            onProgress: (e) =>
+              ce((t) => ({
+                ...t,
+                step: `transcribe`,
+                download: 100,
+                transcribe: e,
+              })),
+          });
+          e.tr = a;
+        };
         ce((e) => ({ ...e, step: `audio`, label: `Reading file` }));
-        let a = le(u, i, {
-          onStatus: (e) =>
-            ce((t) => ({
-              ...t,
-              label: e,
-              step: e === `Transcribing` ? `transcribe` : t.step,
-            })),
-          onDownload: (e, t, n) =>
-            ce((r) => ({
-              ...r,
-              download: e,
-              dl: n
-                ? `${(t / 1048576).toFixed(0)} / ${(n / 1048576).toFixed(0)} MB`
-                : r.dl,
-            })),
-          onProgress: (e) =>
-            ce((t) => ({
-              ...t,
-              step: `transcribe`,
-              download: 100,
-              transcribe: e,
-            })),
-        });
-        e.tr = a;
-        let o;
+        if (!cloud) startLocal();
         try {
           o = await Hr(r, (e, t) =>
             ce((n) => ({
@@ -25127,18 +25160,44 @@ function To() {
             })),
           );
         } catch (e) {
-          throw (a.cancel(), e);
+          throw (a && a.cancel(), e);
         }
         if (e.cancelled) return;
-        (console.info(`Audio extracted via`, o.method),
+        console.info(`Audio extracted via`, o.method);
+        let runLocal = async () => {
           ce((e) => ({
             ...e,
             step: e.download >= 100 ? `transcribe` : `download`,
             audio: 100,
             label:
               e.download >= 100 ? `Transcribing` : `Preparing the AI model`,
-          })));
-        let { words: c, device: l } = await a.run(o.samples);
+          }));
+          ({ words: c, device: l } = await a.run(o.samples));
+        };
+        if (cloud) {
+          ce((e) => ({ ...e, step: `transcribe`, audio: 100, label: `Uploading audio` }));
+          try {
+            let res = await QDX_cloudTranscribe(
+              o.samples,
+              i,
+              (pct, label) => ce((x) => ({ ...x, step: `transcribe`, transcribe: pct, label })),
+              e,
+            );
+            ((c = res.words), (l = `cloud:` + res.provider));
+          } catch (err) {
+            if (e.cancelled || (err && err.message === `cancelled`)) return;
+            if (err && err.login) {
+              setLoginMsg(err.message);
+              setLoginOpen(!0);
+              n(`setup`);
+              return;
+            }
+            if (!(err && err.fallback)) throw err;
+            ce((x) => ({ ...x, cloud: !1, download: 0, transcribe: 0, step: `download`, label: `Cloud engine unavailable, switching to the on-device model` }));
+            startLocal();
+            await runLocal();
+          }
+        } else await runLocal();
         if (e.cancelled) return;
         let d = t.hinglish ? c.map((e) => ({ ...e, text: fo(e.text) })) : c;
         if (!d.length)
@@ -25179,6 +25238,7 @@ function To() {
     fe = () => {
       var e;
       ((ue.current.cancelled = !0),
+        ue.current.ac && ue.current.ac.abort(),
         (e = ue.current.tr) == null || e.cancel(),
         n(`setup`));
     },
@@ -25186,6 +25246,10 @@ function To() {
       (t === `working` && fe(), n(`home`), i(null), v(null), b(null), T(``));
     },
     A = (e) => {
+      if (!auth.user) {
+        setLoginOpen(!0);
+        return;
+      }
       (v(e), i(null), b(null), n(`editor`));
     },
     pe = async (e) => {
@@ -25208,6 +25272,7 @@ function To() {
     dir: void 0,
     children: [
       (0, _.jsx)(ee, { onHome: k, nav: t === `home` }),
+      (0, _.jsx)(QDX_LoginModal, { open: loginOpen, onClose: () => setLoginOpen(!1), message: loginMsg }),
       t === `editor` && g
         ? (0, _.jsx)(
             Qa,
@@ -25235,7 +25300,7 @@ function To() {
                   }),
                   [
                     [`audio`, `1. Reading audio`, se.audio],
-                    [`download`, `2. Preparing the AI model`, se.download],
+                    [`download`, se.cloud ? `2. Sending audio securely` : `2. Preparing the AI model`, se.download],
                     [`transcribe`, `3. Transcribing speech`, se.transcribe],
                   ].map(([e, t, n]) =>
                     (0, _.jsxs)(
@@ -25283,7 +25348,9 @@ function To() {
                     className: `text-sm text-mute`,
                     children: [
                       se.label,
-                      `. The first run downloads the model once, then it is cached in your browser. Keep this tab open.`,
+                      se.cloud
+                        ? `. Your audio is sent over an encrypted connection to the transcription engine and is not stored by us. Keep this tab open.`
+                        : `. The first run downloads the model once, then it is cached in your browser. Keep this tab open.`,
                     ],
                   }),
                   (0, _.jsx)(`button`, {
@@ -25394,6 +25461,8 @@ function To() {
                           }),
                       ],
                     }),
+                    (0, _.jsx)(QDX_EnginePicker, { engine, setEngine, cfg: auth.cfg }),
+                    !useCloud &&
                     (0, _.jsxs)(`div`, {
                       children: [
                         (0, _.jsx)(`p`, {
@@ -25482,6 +25551,9 @@ function To() {
                             (t = e.dataTransfer.files) == null ? void 0 : t[0],
                           ));
                       },
+                      onClickCapture: (e) => {
+                        auth.user || (e.preventDefault(), e.stopPropagation(), setLoginOpen(!0));
+                      },
                       className: `card block cursor-pointer border-2 border-dashed p-10 text-center transition ${ne ? `!border-accent bg-accent/10` : ``}`,
                       children: [
                         (0, _.jsx)(`span`, {
@@ -25497,7 +25569,7 @@ function To() {
                         }),
                         (0, _.jsx)(`span`, {
                           className: `btn btn-primary mt-4`,
-                          children: e(`start`),
+                          children: auth.user ? e(`start`) : `Continue with Google to start`,
                         }),
                         (0, _.jsx)(`input`, {
                           type: `file`,
@@ -25517,6 +25589,7 @@ function To() {
                         role: `alert`,
                         children: x,
                       }),
+                    (0, _.jsx)(QDX_AudioPromo, {}),
                     (0, _.jsxs)(`div`, {
                       className: `mt-4 flex flex-wrap items-center gap-2`,
                       children: [
@@ -25543,7 +25616,7 @@ function To() {
                         }),
                         (0, _.jsx)(`span`, {
                           className: `text-xs text-mute`,
-                          children: `Your video stays on your device. Only the captions and style are saved in this browser.`,
+                          children: `Your video stays on your device. Only the audio is sent securely for transcription. Captions and style are saved to your account.`,
                         }),
                       ],
                     }),
@@ -25717,6 +25790,428 @@ var Ao = class extends l.Component {
       : this.props.children;
   }
 };
+/* ===== Qureshi Designer cloud layer: Google sign-in, project sync, analytics, cloud transcription ===== */
+var QDA = { user: null, ready: false, cfg: { auth: true, transcribe: null }, subs: new Set(), started: false };
+function QDX_emit() {
+  QDA.subs.forEach((f) => f());
+}
+function QDX_loadMe() {
+  return fetch(`/api/me`, { credentials: `same-origin`, cache: `no-store` })
+    .then((r) => r.json())
+    .then((j) => {
+      QDA.user = j.user || null;
+      QDA.cfg = j.config || QDA.cfg;
+      QDA.ready = true;
+      QDX_emit();
+    })
+    .catch(() => {
+      QDA.ready = true;
+      QDA.cfg = { ...QDA.cfg, offline: true };
+      QDX_emit();
+    });
+}
+function QDX_useAuth() {
+  let [, tick] = (0, l.useState)(0);
+  (0, l.useEffect)(() => {
+    let f = () => tick((x) => x + 1);
+    QDA.subs.add(f);
+    if (!QDA.started) {
+      QDA.started = true;
+      QDX_loadMe();
+    }
+    return () => QDA.subs.delete(f);
+  }, []);
+  return QDA;
+}
+function QDX_signIn() {
+  location.href = `/api/auth/google/start?return=` + encodeURIComponent(location.pathname + location.search);
+}
+function QDX_signOut() {
+  fetch(`/api/logout`, { method: `POST`, credentials: `same-origin` })
+    .catch(() => {})
+    .then(() => {
+      location.href = `/`;
+    });
+}
+function QDX_ids() {
+  let vid = ``,
+    sid = ``;
+  try {
+    vid = localStorage.getItem(`qd-vid`) || ``;
+    if (!vid) {
+      vid = crypto.randomUUID();
+      localStorage.setItem(`qd-vid`, vid);
+    }
+  } catch {
+    vid = window.__qdv || (window.__qdv = crypto.randomUUID());
+  }
+  try {
+    sid = sessionStorage.getItem(`qd-sid`) || ``;
+    if (!sid) {
+      sid = crypto.randomUUID();
+      sessionStorage.setItem(`qd-sid`, sid);
+    }
+  } catch {
+    sid = window.__qds || (window.__qds = crypto.randomUUID());
+  }
+  return { vid, sid };
+}
+function QDX_track(t) {
+  try {
+    let { vid, sid } = QDX_ids(),
+      body = JSON.stringify({ t, vid, sid, path: location.pathname, ref: document.referrer });
+    if (navigator.sendBeacon) navigator.sendBeacon(`/api/track`, new Blob([body], { type: `text/plain` }));
+    else fetch(`/api/track`, { method: `POST`, body, keepalive: !0 }).catch(() => {});
+  } catch {}
+}
+var QDX_pushTimers = {};
+function QDX_syncPush(p, now) {
+  if (!QDA.user || !p || !p.id) return;
+  let id = String(p.id);
+  if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) return;
+  clearTimeout(QDX_pushTimers[id]);
+  let go = () =>
+    fetch(`/api/projects/` + encodeURIComponent(id), {
+      method: `PUT`,
+      credentials: `same-origin`,
+      headers: { "content-type": `application/json` },
+      body: JSON.stringify(p),
+    }).catch(() => {});
+  now ? go() : (QDX_pushTimers[id] = setTimeout(go, 1500));
+}
+function QDX_syncDelete(id) {
+  if (!QDA.user) return;
+  fetch(`/api/projects/` + encodeURIComponent(id), { method: `DELETE`, credentials: `same-origin` }).catch(() => {});
+}
+async function QDX_listProjects(localAll) {
+  let me = QDA.user;
+  if (!me) return [];
+  let mine = [],
+    claimed = ``;
+  try {
+    claimed = localStorage.getItem(`qd-legacy-owner`) || ``;
+  } catch {}
+  for (let p of localAll) {
+    if (p.owner === me.email) mine.push(p);
+    else if (!p.owner && (!claimed || claimed === me.email)) {
+      p.owner = me.email;
+      mine.push(p);
+      try {
+        localStorage.setItem(`qd-legacy-owner`, me.email);
+      } catch {}
+      try {
+        await (await Ka()).put(`projects`, p);
+      } catch {}
+    }
+  }
+  let remote = [];
+  try {
+    let r = await fetch(`/api/projects`, { credentials: `same-origin`, cache: `no-store` });
+    if (r.ok) remote = (await r.json()).projects || [];
+  } catch {}
+  let byId = new Map();
+  for (let p of remote) byId.set(p.id, p);
+  for (let p of mine) {
+    let o = byId.get(p.id);
+    if (!o) QDX_syncPush(p, !0);
+    else if ((p.updatedAt || 0) > (o.updatedAt || 0)) {
+      byId.set(p.id, p);
+      QDX_syncPush(p, !0);
+    }
+    if (!o) byId.set(p.id, p);
+  }
+  return [...byId.values()].filter((p) => p && Array.isArray(p.captions)).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+}
+
+/* ---- cloud transcription ---- */
+function QDX_wav(samples, from, to) {
+  let n = to - from,
+    buf = new ArrayBuffer(44 + n * 2),
+    v = new DataView(buf),
+    w = (o, s) => {
+      for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i));
+    };
+  w(0, `RIFF`);
+  v.setUint32(4, 36 + n * 2, !0);
+  w(8, `WAVEfmt `);
+  v.setUint32(16, 16, !0);
+  v.setUint16(20, 1, !0);
+  v.setUint16(22, 1, !0);
+  v.setUint32(24, 16e3, !0);
+  v.setUint32(28, 32e3, !0);
+  v.setUint16(32, 2, !0);
+  v.setUint16(34, 16, !0);
+  w(36, `data`);
+  v.setUint32(40, n * 2, !0);
+  for (let i = 0; i < n; i++) {
+    let s = Math.max(-1, Math.min(1, samples[from + i]));
+    v.setInt16(44 + i * 2, s < 0 ? s * 32768 : s * 32767, !0);
+  }
+  return new Blob([buf], { type: `audio/wav` });
+}
+function QDX_plan(samples) {
+  // cut into ~9 minute pieces, always at the quietest 100 ms found in the last 20 seconds
+  let sr = 16e3,
+    target = 540 * sr,
+    out = [],
+    pos = 0;
+  while (samples.length - pos > target + 30 * sr) {
+    let a = pos + target - 20 * sr,
+      b = pos + target,
+      best = b,
+      bestE = 1 / 0;
+    for (let s = a; s < b; s += 800) {
+      let e = 0;
+      for (let k = s; k < s + 1600 && k < samples.length; k += 4) e += samples[k] * samples[k];
+      if (e < bestE) {
+        bestE = e;
+        best = s + 800;
+      }
+    }
+    out.push([pos, best]);
+    pos = best;
+  }
+  out.push([pos, samples.length]);
+  return out;
+}
+function QDX_err(msg, extra) {
+  return Object.assign(Error(msg), extra || {});
+}
+async function QDX_cloudTranscribe(samples, lang, onProgress, ctl) {
+  let parts = QDX_plan(samples),
+    words = [],
+    provider = ``,
+    total = samples.length || 1;
+  ctl.ac = new AbortController();
+  for (let pi = 0; pi < parts.length; pi++) {
+    let [from, to] = parts[pi],
+      base = (from / total) * 100,
+      span = ((to - from) / total) * 100,
+      fake = 0,
+      timer = setInterval(() => {
+        fake += (92 - fake) * 0.04;
+        onProgress(Math.min(99, base + (span * fake) / 100), parts.length > 1 ? `Transcribing part ${pi + 1} of ${parts.length}` : `Transcribing`);
+      }, 400);
+    onProgress(base, parts.length > 1 ? `Uploading part ${pi + 1} of ${parts.length}` : `Uploading audio`);
+    try {
+      let blob = QDX_wav(samples, from, to),
+        res = null,
+        lastErr = null;
+      for (let attempt = 0; attempt < 3 && !res; attempt++) {
+        if (ctl.cancelled) throw Error(`cancelled`);
+        try {
+          let r = await fetch(`/api/transcribe?lang=` + encodeURIComponent(lang), {
+            method: `POST`,
+            credentials: `same-origin`,
+            headers: { "content-type": `audio/wav` },
+            body: blob,
+            signal: ctl.ac.signal,
+          });
+          if (r.ok) {
+            res = await r.json();
+            break;
+          }
+          let j = await r.json().catch(() => ({}));
+          if (r.status === 401) {
+            QDA.user = null;
+            QDX_emit();
+            throw QDX_err(`Your session ended. Please continue with Google again.`, { login: !0 });
+          }
+          if (j.error === `daily_limit`) throw QDX_err(`You reached today's limit of ${j.limitMinutes} audio minutes. Please try again tomorrow.`);
+          if (j.error === `too_large`) throw QDX_err(`This audio part is too large to send. Try a shorter file.`);
+          if (j.error === `empty_audio`) throw QDX_err(`No audio was found in this file.`);
+          if (j.error === `busy`) {
+            lastErr = QDX_err(`The transcription engine is busy right now.`, { fallback: !0 });
+            await new Promise((ok) => setTimeout(ok, 2000 * (attempt + 1)));
+            continue;
+          }
+          throw QDX_err(`Cloud transcription is unavailable (${j.error || r.status}).`, { fallback: !0 });
+        } catch (e) {
+          if (ctl.cancelled || (e && (e.name === `AbortError` || e.message === `cancelled`))) throw Error(`cancelled`);
+          if (e instanceof TypeError) {
+            lastErr = QDX_err(`Could not reach the transcription server.`, { fallback: !0 });
+            await new Promise((ok) => setTimeout(ok, 1500 * (attempt + 1)));
+            continue;
+          }
+          throw e;
+        }
+      }
+      if (!res) throw lastErr || QDX_err(`Cloud transcription failed.`, { fallback: !0 });
+      provider = res.provider || provider;
+      let off = from / 16e3;
+      for (let w of res.words || []) words.push({ text: w.text, start: w.start + off, end: w.end + off });
+    } finally {
+      clearInterval(timer);
+    }
+    onProgress(Math.min(100, ((to / total) * 100)), `Transcribing`);
+  }
+  words.sort((a, b) => a.start - b.start);
+  for (let i = 1; i < words.length; i++) {
+    if (words[i].start < words[i - 1].start) words[i].start = words[i - 1].start;
+    if (words[i].end <= words[i].start) words[i].end = words[i].start + 0.05;
+  }
+  onProgress(100, `Transcribing`);
+  return { words, provider };
+}
+
+/* ---- UI ---- */
+function QDX_GLogo() {
+  return (0, _.jsxs)(`svg`, {
+    width: 18,
+    height: 18,
+    viewBox: `0 0 48 48`,
+    "aria-hidden": `true`,
+    children: [
+      (0, _.jsx)(`path`, { fill: `#EA4335`, d: `M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z` }),
+      (0, _.jsx)(`path`, { fill: `#4285F4`, d: `M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z` }),
+      (0, _.jsx)(`path`, { fill: `#FBBC05`, d: `M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z` }),
+      (0, _.jsx)(`path`, { fill: `#34A853`, d: `M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z` }),
+    ],
+  });
+}
+function QDX_GoogleBtn({ label, big }) {
+  return (0, _.jsxs)(`button`, {
+    type: `button`,
+    onClick: QDX_signIn,
+    className: `qdx-gbtn` + (big ? ` qdx-gbtn-big` : ``),
+    children: [(0, _.jsx)(QDX_GLogo, {}), (0, _.jsx)(`span`, { children: label || `Continue with Google` })],
+  });
+}
+function QDX_AuthMenu() {
+  let a = QDX_useAuth(),
+    [open, setOpen] = (0, l.useState)(!1),
+    ref = (0, l.useRef)(null);
+  (0, l.useEffect)(() => {
+    if (!open) return;
+    let f = (e) => {
+      ref.current && !ref.current.contains(e.target) && setOpen(!1);
+    };
+    document.addEventListener(`mousedown`, f);
+    document.addEventListener(`touchstart`, f);
+    return () => {
+      document.removeEventListener(`mousedown`, f);
+      document.removeEventListener(`touchstart`, f);
+    };
+  }, [open]);
+  if (!a.ready) return null;
+  let u = a.user;
+  if (!u) return (0, _.jsx)(`button`, { type: `button`, className: `qdx-signin`, onClick: QDX_signIn, children: `Sign in` });
+  let ini = (u.name || u.email || `?`).trim().charAt(0).toUpperCase();
+  return (0, _.jsxs)(`div`, {
+    className: `qdx-menu`,
+    ref,
+    children: [
+      (0, _.jsx)(`button`, {
+        type: `button`,
+        className: `qdx-avatar`,
+        "aria-label": `Account menu`,
+        "aria-expanded": open,
+        onClick: () => setOpen(!open),
+        children: u.picture ? (0, _.jsx)(`img`, { src: u.picture, alt: ``, referrerPolicy: `no-referrer` }) : ini,
+      }),
+      open &&
+        (0, _.jsxs)(`div`, {
+          className: `qdx-pop card`,
+          role: `menu`,
+          children: [
+            (0, _.jsxs)(`div`, {
+              className: `qdx-who`,
+              children: [(0, _.jsx)(`strong`, { children: u.name }), (0, _.jsx)(`span`, { children: u.email })],
+            }),
+            (0, _.jsx)(`a`, { href: `/audio/`, role: `menuitem`, children: `Audio Studio` }),
+            u.isAdmin && (0, _.jsx)(`a`, { href: `/admin`, role: `menuitem`, children: `Admin panel` }),
+            (0, _.jsx)(`button`, { type: `button`, role: `menuitem`, onClick: QDX_signOut, children: `Sign out` }),
+          ],
+        }),
+    ],
+  });
+}
+function QDX_LoginModal({ open, onClose, message }) {
+  let a = QDX_useAuth();
+  if (!open || a.user) return null;
+  return (0, _.jsx)(`div`, {
+    className: `qdx-ov`,
+    role: `dialog`,
+    "aria-modal": `true`,
+    "aria-label": `Sign in`,
+    onClick: (e) => e.target === e.currentTarget && onClose(),
+    children: (0, _.jsxs)(`div`, {
+      className: `card qdx-modal`,
+      children: [
+        (0, _.jsx)(`h2`, { className: `font-display`, children: `Sign in to create captions` }),
+        (0, _.jsx)(`p`, {
+          className: `text-mute`,
+          children: `Continue with Google to generate captions. Your recent projects are saved to your account, so you can open them on any device you sign in on.`,
+        }),
+        message && (0, _.jsx)(`p`, { className: `qdx-err`, role: `alert`, children: message }),
+        a.cfg && a.cfg.auth === !1 && (0, _.jsx)(`p`, { className: `qdx-err`, role: `alert`, children: `Sign-in is not available right now. Please try again later.` }),
+        (0, _.jsx)(QDX_GoogleBtn, { big: !0 }),
+        (0, _.jsx)(`p`, {
+          className: `qdx-fine`,
+          children: `We receive your name, email and profile photo from Google, and we log when you sign in. Your video file never leaves your device. Only its audio is sent securely to be transcribed.`,
+        }),
+        (0, _.jsx)(`button`, { type: `button`, className: `btn btn-sm`, onClick: onClose, children: `Not now` }),
+      ],
+    }),
+  });
+}
+function QDX_EnginePicker({ engine, setEngine, cfg }) {
+  let ok = !!(cfg && cfg.transcribe),
+    cur = ok ? engine : `local`,
+    opt = (id, title, note, dis) =>
+      (0, _.jsxs)(`button`, {
+        type: `button`,
+        role: `radio`,
+        "aria-checked": cur === id,
+        disabled: dis,
+        onClick: () => !dis && setEngine(id),
+        className: `card p-3 text-left ${cur === id ? `!border-accent ring-1 ring-accent` : ``}`,
+        style: { display: `flex`, flexDirection: `column`, justifyContent: `flex-start`, ...(dis ? { opacity: 0.55 } : {}) },
+        children: [(0, _.jsx)(`span`, { className: `font-semibold`, children: title }), (0, _.jsx)(`span`, { className: `block text-xs text-mute`, children: note })],
+      });
+  return (0, _.jsxs)(`div`, {
+    children: [
+      (0, _.jsx)(`p`, { className: `label mb-2`, children: `Transcription engine` }),
+      (0, _.jsxs)(`div`, {
+        className: `grid gap-2 sm:grid-cols-2`,
+        role: `radiogroup`,
+        "aria-label": `Transcription engine`,
+        children: [
+          opt(`cloud`, `Studio AI (recommended)`, ok ? `Most accurate spelling for Urdu, Hindi and English. Fast on any device. Only the audio is sent, securely.` : `Not set up on this site yet.`, !ok),
+          opt(`local`, `On this device (offline)`, `Whisper runs in this tab. Nothing is sent anywhere, but spelling is less accurate and the first run downloads a model.`, !1),
+        ],
+      }),
+    ],
+  });
+}
+function QDX_AudioPromo() {
+  return (0, _.jsxs)(`a`, {
+    href: `/audio/`,
+    className: `qdx-promo card`,
+    children: [
+      (0, _.jsx)(`span`, { className: `qdx-promo-ic`, "aria-hidden": `true`, children: `♪` }),
+      (0, _.jsxs)(`span`, {
+        children: [
+          (0, _.jsx)(`strong`, { children: `New: Audio Studio` }),
+          (0, _.jsx)(`span`, { className: `text-mute`, children: ` Clean noise, remove echo, polish the voice and add effects. Free and private, it runs in your browser.` }),
+        ],
+      }),
+      (0, _.jsx)(`span`, { className: `btn btn-sm`, children: `Open` }),
+    ],
+  });
+}
+var QDX_authErrors = {
+  cancelled: `Sign-in was cancelled.`,
+  state: `Sign-in expired. Please try again.`,
+  token: `Google sign-in failed. Please try again.`,
+  email: `Your Google email is not verified.`,
+  blocked: `This account has been blocked.`,
+  not_configured: `Sign-in is not available right now.`,
+};
+
+QDA.started = !0;
+QDX_loadMe();
+QDX_track(`pageview`);
 (0, u.createRoot)(document.getElementById(`root`)).render(
   (0, _.jsx)(l.StrictMode, {
     children: (0, _.jsx)(x, {
